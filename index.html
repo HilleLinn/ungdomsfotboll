@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ungdomsfotboll</title>
+  <meta name="description" content="Träningstips, cuper, nyheter och kontakt för ungdomsfotboll 8–16 år." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top"><span class="logo">⚽</span><span>Ungdomsfotboll</span></a>
+      <nav>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="menu" title="Meny">☰</button>
+        <div id="menu" class="menu" role="menu">
+          <a href="#om">Om</a>
+          <a href="#traning">Träning</a>
+          <a href="#cuper">Cuper</a>
+          <a href="#nyheter">Nyheter</a>
+          <a class="cta" href="#kontakt">Kontakt</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="hero">
+    <div class="container grid g-2">
+      <div>
+        <span class="lead">🏆 Säsong 2025/26 • 8–16 år</span>
+        <h1>Glädje, lagkänsla och utveckling på planen</h1>
+        <p class="lead">Träningstips, övningar, cuper och stöd för ledare & föräldrar. Allt samlat på ett ställe – lätt att uppdatera och anpassa.</p>
+        <div class="stats">
+          <div class="stat"><div class="big" id="stat-spelare">—</div><div>aktiva spelare</div></div>
+          <div class="stat"><div class="big" id="stat-pass">—</div><div>träningspass/mån</div></div>
+          <div class="stat"><div class="big" id="stat-cuper">—</div><div>cuper/år</div></div>
+        </div>
+        <p style="margin-top:1rem"><a class="btn primary" href="#cuper">Visa kommande cuper</a> <a class="btn" href="#traning">Träningsbank</a></p>
+      </div>
+      <div class="card">
+        <h2 style="margin-top:0">Snabbstart</h2>
+        <p>Lägg till era egna event och nyheter genom att uppdatera <code>script.js</code>. Inga byggsteg behövs – bara spara filerna.</p>
+        <ul>
+          <li>Uppdatera listor: <code>UPCOMING_EVENTS</code> & <code>NEWS</code></li>
+          <li>Byt siffror i <code>STATS</code></li>
+          <li>Lägg till formulär-mottagare i <code>handleContact</code></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <section id="om">
+    <div class="container grid g-2">
+      <article class="card">
+        <h2>Om sidan</h2>
+        <p>Den här mallen är gjord för föreningar och cuparrangörer. Fokuset är tydlig information för vårdnadshavare och ledare, samt inspiration för spelare.</p>
+        <ul>
+          <li>Korta, konkreta träningspass för 8–10, 11–13 och 14–16 år</li>
+          <li>Kalender med cuper och aktiviteter</li>
+          <li>Nyhetsruta som uppdateras från en enkel JavaScript-lista</li>
+        </ul>
+      </article>
+      <aside class="card">
+        <h2>Snabbfakta</h2>
+        <p><strong>Fair Play</strong>: Respekt för domare, motståndare och medspelare.<br><strong>Spelglädje</strong>: Alla ska känna sig välkomna.<br><strong>Utveckling</strong>: Fokus på lärande före resultat i unga år.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="traning">
+    <div class="container">
+      <h2>Träningsbank (exempelpass)</h2>
+      <div class="grid" style="grid-template-columns:repeat(3,1fr); gap:1rem">
+        <article class="card">
+          <h3>8–10 år: Teknik & spelglädje</h3>
+          <ul>
+            <li>Uppvärmning 10 min – lekar med boll</li>
+            <li>Teknik 15 min – driva & vända</li>
+            <li>Passning 15 min – väggspel 2v2</li>
+            <li>Smålagsspel 20 min – 3v3/4v4</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>11–13 år: Speluppbyggnad</h3>
+          <ul>
+            <li>Uppvärmning 10 min – rondo</li>
+            <li>Mottag/Pass 20 min – öppna upp kroppen</li>
+            <li>Ytor 15 min – bredd & djup</li>
+            <li>Spel 20 min – 6v6 med zoner</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>14–16 år: Press & omställning</h3>
+          <ul>
+            <li>Uppvärmning 10 min – activation</li>
+            <li>Press 20 min – 3 linjer</li>
+            <li>Omställning 15 min – 5-sek regeln</li>
+            <li>Spel 20 min – 8v8 med triggers</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cuper">
+    <div class="container">
+      <h2>Kommande cuper</h2>
+      <div id="event-list" class="events"></div>
+    </div>
+  </section>
+
+  <section id="nyheter">
+    <div class="container">
+      <h2>Nyheter</h2>
+      <div id="news-list" class="news"></div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="container grid g-2">
+      <div class="card">
+        <h2>Kontakt</h2>
+        <form id="contact-form">
+          <input type="text" name="name" placeholder="Ditt namn" required />
+          <input type="email" name="email" placeholder="E-post" required />
+          <textarea name="message" rows="4" placeholder="Meddelande" required></textarea>
+          <button class="btn primary" type="submit">Skicka</button>
+          <p id="contact-result" aria-live="polite" class="lead"></p>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Adress & tider</h2>
+        <p>Träningsplan: Exempel IP<br/>Mån–fre 17:00–20:00<br/>Lör 10:00–14:00</p>
+        <p>Följ oss: <a href="#">Instagram</a> • <a href="#">Facebook</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Ungdomsfotboll • All rights reserved
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
